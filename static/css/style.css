@@ -17,7 +17,7 @@
     --success-hover: #059669;
     --warning-color: #f59e0b;
     --warning-hover: #d97706;
-    --sidebar-width: 280px;
+    --sidebar-width: 300px;
     --header-height: 70px;
     --footer-height: 50px;
     --border-radius: 8px;
@@ -331,6 +331,118 @@ body {
     width: 100%;
 }
 
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.tool-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 8px;
+    background-color: var(--bg-tertiary);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tool-btn:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+.tool-btn.active {
+    background-color: rgba(99, 102, 241, 0.1);
+    border-color: var(--primary-color);
+}
+
+.tool-icon {
+    font-size: 20px;
+}
+
+.tool-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.tool-btn.active .tool-label {
+    color: var(--primary-color);
+}
+
+.sticker-categories {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.category-btn:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--text-muted);
+}
+
+.category-btn.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.stickers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.sticker-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 28px;
+}
+
+.sticker-item:hover {
+    background-color: var(--bg-secondary);
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.layer-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.layer-actions .btn-secondary {
+    padding: 6px 10px;
+    font-size: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
 .upload-area {
     text-align: center;
     padding: 20px;
@@ -442,6 +554,12 @@ body {
     color: var(--text-primary);
 }
 
+.scale-unit {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
 .color-control {
     display: flex;
     gap: 8px;
@@ -550,6 +668,23 @@ select:focus {
     background-color: rgba(99, 102, 241, 0.1);
 }
 
+.layer-item.hidden {
+    opacity: 0.5;
+}
+
+.layer-item .layer-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.layer-item .layer-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
 .layer-item .layer-name {
     font-size: 13px;
     font-weight: 500;
@@ -562,6 +697,7 @@ select:focus {
 .layer-item .layer-actions {
     display: flex;
     gap: 4px;
+    margin: 0;
 }
 
 .layer-item .layer-action-btn {
@@ -587,6 +723,10 @@ select:focus {
 .layer-item .layer-action-btn.delete:hover {
     background-color: var(--danger-color);
     color: white;
+}
+
+.layer-item .layer-action-btn.hidden-layer {
+    color: var(--danger-color);
 }
 
 .modal {
@@ -657,6 +797,32 @@ select:focus {
     margin-bottom: 12px;
 }
 
+.cursor-crosshair {
+    cursor: crosshair !important;
+}
+
+.cursor-draw {
+    cursor: crosshair !important;
+}
+
+.cursor-eraser {
+    cursor: not-allowed !important;
+}
+
+@media (max-width: 1400px) {
+    :root {
+        --sidebar-width: 260px;
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .stickers-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 @media (max-width: 1200px) {
     .main-content {
         flex-direction: column;
@@ -666,7 +832,7 @@ select:focus {
 
     .sidebar {
         width: 100%;
-        max-height: 300px;
+        max-height: 400px;
     }
 
     .left-sidebar {
@@ -688,6 +854,10 @@ select:focus {
 
     .logo h1 {
         font-size: 18px;
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(5, 1fr);
     }
 }
 
@@ -823,4 +993,21 @@ select:focus {
 
 #export-format {
     margin-bottom: 12px;
+}
+
+.brush-preview {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brush-preview-circle {
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    pointer-events: none;
 }
