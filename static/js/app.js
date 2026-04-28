@@ -3,7 +3,9 @@ class MemeMakerApp {
         this.canvas = null;
         this.ctx = null;
         this.originalImage = null;
+        this.originalImageDataURL = null;
         this.currentImage = null;
+        this.currentImageDataURL = null;
         this.textLayers = [];
         this.selectedTextLayer = null;
         this.history = [];
@@ -379,10 +381,13 @@ class MemeMakerApp {
         
         const reader = new FileReader();
         reader.onload = (e) => {
+            const imageDataURL = e.target.result;
             const img = new Image();
             img.onload = () => {
                 this.originalImage = img;
+                this.originalImageDataURL = imageDataURL;
                 this.currentImage = img;
+                this.currentImageDataURL = imageDataURL;
                 this.textLayers = [];
                 this.selectedTextLayer = null;
                 this.imageAdjustments = {
@@ -400,7 +405,7 @@ class MemeMakerApp {
                 
                 document.getElementById('no-image-placeholder').style.display = 'none';
             };
-            img.src = e.target.result;
+            img.src = imageDataURL;
         };
         reader.readAsDataURL(file);
     }
@@ -471,13 +476,15 @@ class MemeMakerApp {
             tempCtx.putImageData(imageData, 0, 0);
         }
         
+        const newImageDataURL = tempCanvas.toDataURL();
         const newImage = new Image();
         newImage.onload = () => {
             this.currentImage = newImage;
+            this.currentImageDataURL = newImageDataURL;
             this.resizeCanvasToImage();
             this.render();
         };
-        newImage.src = tempCanvas.toDataURL();
+        newImage.src = newImageDataURL;
     }
     
     addTextLayer(text) {
@@ -902,13 +909,18 @@ class MemeMakerApp {
             return;
         }
         
+        if (!this.currentImage) {
+            alert('没有可裁剪的图片');
+            return;
+        }
+        
         const tempCanvas = document.createElement('canvas');
         tempCanvas.width = this.cropSelection.width;
         tempCanvas.height = this.cropSelection.height;
         const tempCtx = tempCanvas.getContext('2d');
         
         tempCtx.drawImage(
-            this.canvas,
+            this.currentImage,
             this.cropSelection.x,
             this.cropSelection.y,
             this.cropSelection.width,
@@ -919,10 +931,13 @@ class MemeMakerApp {
             this.cropSelection.height
         );
         
+        const newImageDataURL = tempCanvas.toDataURL();
         const newImage = new Image();
         newImage.onload = () => {
-            this.originalImage = newImage;
             this.currentImage = newImage;
+            this.currentImageDataURL = newImageDataURL;
+            this.originalImage = newImage;
+            this.originalImageDataURL = newImageDataURL;
             
             const offsetX = this.cropSelection.x;
             const offsetY = this.cropSelection.y;
@@ -948,7 +963,7 @@ class MemeMakerApp {
             this.saveState();
             this.updateUI();
         };
-        newImage.src = tempCanvas.toDataURL();
+        newImage.src = newImageDataURL;
     }
     
     cancelCropping() {
@@ -1103,8 +1118,12 @@ class MemeMakerApp {
             canvasHeight: this.canvas.height
         };
         
-        if (this.originalImage) {
-            state.imageData = this.canvas.toDataURL();
+        if (this.originalImageDataURL) {
+            state.originalImageDataURL = this.originalImageDataURL;
+        }
+        
+        if (this.currentImageDataURL) {
+            state.currentImageDataURL = this.currentImageDataURL;
         }
         
         this.history.push(state);
@@ -1139,32 +1158,63 @@ class MemeMakerApp {
         this.textLayers = JSON.parse(JSON.stringify(state.textLayers));
         this.selectedTextLayer = null;
         
-        if (state.imageData) {
-            const img = new Image();
-            img.onload = () => {
-                this.canvas.width = state.canvasWidth;
-                this.canvas.height = state.canvasHeight;
-                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                this.ctx.drawImage(img, 0, 0);
-                
-                const tempCanvas = document.createElement('canvas');
-                tempCanvas.width = this.canvas.width;
-                tempCanvas.height = this.canvas.height;
-                const tempCtx = tempCanvas.getContext('2d');
-                tempCtx.drawImage(img, 0, 0);
-                
-                const newImage = new Image();
-                newImage.onload = () => {
-                    this.currentImage = newImage;
-                    this.originalImage = newImage;
+        this.canvas.width = state.canvasWidth;
+        this.canvas.height = state.canvasHeight;
+        
+        if (state.originalImageDataURL && state.currentImageDataURL) {
+            let imagesLoaded = 0;
+            const totalImages = 2;
+            
+            const checkAllLoaded = () => {
+                imagesLoaded++;
+                if (imagesLoaded === totalImages) {
                     this.render();
                     this.updateUI();
                     this.updateTextPropertiesPanel();
                     this.updateLayersList();
-                };
-                newImage.src = tempCanvas.toDataURL();
+                }
             };
-            img.src = state.imageData;
+            
+            if (state.originalImageDataURL) {
+                const originalImg = new Image();
+                originalImg.onload = () => {
+                    this.originalImage = originalImg;
+                    this.originalImageDataURL = state.originalImageDataURL;
+                    checkAllLoaded();
+                };
+                originalImg.onerror = () => checkAllLoaded();
+                originalImg.src = state.originalImageDataURL;
+            } else {
+                checkAllLoaded();
+            }
+            
+            if (state.currentImageDataURL) {
+                const currentImg = new Image();
+                currentImg.onload = () => {
+                    this.currentImage = currentImg;
+                    this.currentImageDataURL = state.currentImageDataURL;
+                    checkAllLoaded();
+                };
+                currentImg.onerror = () => checkAllLoaded();
+                currentImg.src = state.currentImageDataURL;
+            } else {
+                checkAllLoaded();
+            }
+        } else if (state.currentImageDataURL) {
+            const currentImg = new Image();
+            currentImg.onload = () => {
+                this.currentImage = currentImg;
+                this.currentImageDataURL = state.currentImageDataURL;
+                if (!this.originalImageDataURL) {
+                    this.originalImage = currentImg;
+                    this.originalImageDataURL = state.currentImageDataURL;
+                }
+                this.render();
+                this.updateUI();
+                this.updateTextPropertiesPanel();
+                this.updateLayersList();
+            };
+            currentImg.src = state.currentImageDataURL;
         } else {
             this.render();
             this.updateUI();
@@ -1181,7 +1231,9 @@ class MemeMakerApp {
     reset() {
         if (confirm('确定要重置所有操作吗？这将清除当前编辑。')) {
             this.originalImage = null;
+            this.originalImageDataURL = null;
             this.currentImage = null;
+            this.currentImageDataURL = null;
             this.textLayers = [];
             this.selectedTextLayer = null;
             this.history = [];
