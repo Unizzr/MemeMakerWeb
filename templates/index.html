@@ -169,9 +169,71 @@
                     <div class="sticker-categories">
                         <button class="category-btn active" data-category="emoji">😀 表情</button>
                         <button class="category-btn" data-category="decoration">🎀 装饰</button>
-                        <button class="category-btn" data-category="border">📐 边框</button>
                     </div>
                     <div class="stickers-grid" id="stickers-grid"></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>📐 边框样式</h3>
+                    <div class="control-group">
+                        <label>选择边框样式</label>
+                        <div class="border-styles" id="border-styles"></div>
+                    </div>
+                    <div class="control-group">
+                        <label>边框宽度</label>
+                        <div class="size-control">
+                            <button id="border-width-decrease" class="btn-icon">-</button>
+                            <input type="number" id="border-width" value="20" min="5" max="100">
+                            <button id="border-width-increase" class="btn-icon">+</button>
+                        </div>
+                        <input type="range" id="border-width-slider" min="5" max="100" value="20">
+                    </div>
+                    <div class="control-group">
+                        <label>边框颜色</label>
+                        <div class="color-control">
+                            <input type="color" id="border-color" value="#ff0000">
+                            <input type="text" id="border-color-hex" value="#ff0000" class="color-hex">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>圆角半径</label>
+                        <input type="range" id="border-radius" min="0" max="50" value="0">
+                        <span id="border-radius-value">0px</span>
+                    </div>
+                    <button id="add-border-btn" class="btn-primary">
+                        ➕ 添加边框
+                    </button>
+                </div>
+
+                <div class="sidebar-section" id="border-properties" style="display: none;">
+                    <h3>🎯 边框属性</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>边框宽度</label>
+                            <div class="size-control">
+                                <button id="border-prop-width-decrease" class="btn-icon">-</button>
+                                <input type="number" id="border-prop-width" value="20" min="5" max="100">
+                                <button id="border-prop-width-increase" class="btn-icon">+</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>边框颜色</label>
+                            <div class="color-control">
+                                <input type="color" id="border-prop-color" value="#ff0000">
+                                <input type="text" id="border-prop-color-hex" value="#ff0000" class="color-hex">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>圆角半径</label>
+                            <input type="range" id="border-prop-radius" min="0" max="50" value="0">
+                            <span id="border-prop-radius-value">0px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>透明度</label>
+                            <input type="range" id="border-prop-opacity" min="0" max="100" value="100">
+                            <span id="border-prop-opacity-value">100%</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="sidebar-section">

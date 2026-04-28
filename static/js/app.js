@@ -265,6 +265,51 @@ class BlurLayer extends Layer {
     }
 }
 
+class BorderLayer extends Layer {
+    constructor(options = {}) {
+        super({ ...options, type: 'border', name: '边框' });
+        this.borderWidth = options.borderWidth || 20;
+        this.borderColor = options.borderColor || '#ff0000';
+        this.borderStyle = options.borderStyle || 'solid';
+        this.cornerRadius = options.cornerRadius || 0;
+        this.innerPadding = options.innerPadding || 0;
+    }
+
+    clone() {
+        return new BorderLayer({
+            borderWidth: this.borderWidth,
+            borderColor: this.borderColor,
+            borderStyle: this.borderStyle,
+            cornerRadius: this.cornerRadius,
+            innerPadding: this.innerPadding,
+            opacity: this.opacity,
+            x: this.x,
+            y: this.y,
+            rotation: this.rotation,
+            scale: this.scale
+        });
+    }
+}
+
+const BORDER_STYLES = [
+    { id: 'solid-red', name: '红色实线', color: '#ff0000', style: 'solid' },
+    { id: 'solid-blue', name: '蓝色实线', color: '#0000ff', style: 'solid' },
+    { id: 'solid-green', name: '绿色实线', color: '#00ff00', style: 'solid' },
+    { id: 'solid-yellow', name: '黄色实线', color: '#ffff00', style: 'solid' },
+    { id: 'solid-purple', name: '紫色实线', color: '#800080', style: 'solid' },
+    { id: 'solid-black', name: '黑色实线', color: '#000000', style: 'solid' },
+    { id: 'solid-white', name: '白色实线', color: '#ffffff', style: 'solid' },
+    { id: 'solid-pink', name: '粉色实线', color: '#ff69b4', style: 'solid' },
+    { id: 'solid-orange', name: '橙色实线', color: '#ff8c00', style: 'solid' },
+    { id: 'solid-cyan', name: '青色实线', color: '#00ffff', style: 'solid' },
+    { id: 'dashed-red', name: '红色虚线', color: '#ff0000', style: 'dashed' },
+    { id: 'dashed-blue', name: '蓝色虚线', color: '#0000ff', style: 'dashed' },
+    { id: 'dotted-red', name: '红色点线', color: '#ff0000', style: 'dotted' },
+    { id: 'dotted-blue', name: '蓝色点线', color: '#0000ff', style: 'dotted' },
+    { id: 'double-black', name: '黑色双线', color: '#000000', style: 'double' },
+    { id: 'double-white', name: '白色双线', color: '#ffffff', style: 'double' },
+];
+
 const STICKERS = {
     emoji: [
         '😀', '😁', '😂', '🤣', '😃', '😄', '😅', '😆', '😉', '😊',
@@ -307,18 +352,6 @@ const STICKERS = {
         '🦞', '🦀', '🐡', '🐠', '🐟', '🐬', '🐳', '🐋', '🦈', '🐊',
         '🐅', '🐆', '🦓', '🦍', '🦧', '🐘', '🦛', '🦏', '🐪', '🐫',
         '🦒', '🦘', '🐃', '🐂', '🐄', '🦌', '🐎', '🐖', '🐏', '🐑'
-    ],
-    border: [
-        '⬛', '⬜', '🔳', '🔲', '◻️', '◼️', '◽', '◾', '▫️', '▪️',
-        '🔶', '🔷', '🔸', '🔹', '🔺', '🔻', '💠', '🔘', '🔵', '🔴',
-        '🟠', '🟡', '🟢', '🔵', '🟣', '🟤', '⚫', '⚪', '🟥', '🟧',
-        '🟨', '🟩', '🟦', '🟪', '🟫', '⬛', '⬜', '🀄', '🎴', '🃏',
-        '♠️', '♣️', '♥️', '♦️', '🔶', '🔷', '🔸', '🔹', '🔺', '🔻',
-        '💠', '🔘', '🔵', '🔴', '🟠', '🟡', '🟢', '🔵', '🟣', '🟤',
-        '⚫', '⚪', '🟥', '🟧', '🟨', '🟩', '🟦', '🟪', '🟫', '⬛',
-        '⬜', '🔳', '🔲', '◻️', '◼️', '◽', '◾', '▫️', '▪️', '🔶',
-        '🔷', '🔸', '🔹', '🔺', '🔻', '💠', '🔘', '🔵', '🔴', '🟠',
-        '🟡', '🟢', '🔵', '🟣', '🟤', '⚫', '⚪', '🟥', '🟧', '🟨'
     ]
 };
 
@@ -371,6 +404,7 @@ class MemeMakerApp {
         this.dragStartX = 0;
         this.dragStartY = 0;
         this.resizeHandle = null;
+        this.isRotating = false;
 
         this.isCropping = false;
         this.cropSelection = null;
@@ -380,6 +414,8 @@ class MemeMakerApp {
         this.maxHistory = 50;
 
         this.currentCategory = 'emoji';
+
+        this.selectedBorderStyle = BORDER_STYLES[0];
 
         this.init();
     }
@@ -391,6 +427,7 @@ class MemeMakerApp {
         this.setupEventListeners();
         this.loadTheme();
         this.loadStickers();
+        this.loadBorderStyles();
         this.updateUI();
     }
 
@@ -564,6 +601,7 @@ class MemeMakerApp {
         this.setupTextPropertyListeners();
         this.setupStickerPropertyListeners();
         this.setupCategoryListeners();
+        this.setupBorderListeners();
 
         document.getElementById('export-btn').addEventListener('click', () => {
             this.showExportPreview();
@@ -755,6 +793,100 @@ class MemeMakerApp {
             const input = document.getElementById('blur-brush-size');
             input.value = Math.min(parseInt(input.max), parseInt(input.value) + 1);
             input.dispatchEvent(new Event('change'));
+        });
+    }
+
+    setupBorderListeners() {
+        document.getElementById('add-border-btn').addEventListener('click', () => {
+            this.addBorderLayer();
+        });
+
+        document.getElementById('border-width').addEventListener('change', (e) => {
+            document.getElementById('border-width-slider').value = e.target.value;
+        });
+
+        document.getElementById('border-width-slider').addEventListener('input', (e) => {
+            document.getElementById('border-width').value = e.target.value;
+        });
+
+        document.getElementById('border-width-decrease').addEventListener('click', () => {
+            const input = document.getElementById('border-width');
+            input.value = Math.max(parseInt(input.min), parseInt(input.value) - 5);
+            input.dispatchEvent(new Event('change'));
+        });
+
+        document.getElementById('border-width-increase').addEventListener('click', () => {
+            const input = document.getElementById('border-width');
+            input.value = Math.min(parseInt(input.max), parseInt(input.value) + 5);
+            input.dispatchEvent(new Event('change'));
+        });
+
+        document.getElementById('border-color').addEventListener('input', (e) => {
+            document.getElementById('border-color-hex').value = e.target.value;
+        });
+
+        document.getElementById('border-color-hex').addEventListener('change', (e) => {
+            if (this.isValidHexColor(e.target.value)) {
+                document.getElementById('border-color').value = e.target.value;
+            }
+        });
+
+        document.getElementById('border-radius').addEventListener('input', (e) => {
+            document.getElementById('border-radius-value').textContent = e.target.value + 'px';
+        });
+
+        document.getElementById('border-prop-width').addEventListener('change', (e) => {
+            if (this.selectedLayer && this.selectedLayer.type === 'border') {
+                this.selectedLayer.borderWidth = parseInt(e.target.value);
+                this.render();
+                this.saveState();
+            }
+        });
+
+        document.getElementById('border-prop-width-decrease').addEventListener('click', () => {
+            const input = document.getElementById('border-prop-width');
+            input.value = Math.max(parseInt(input.min), parseInt(input.value) - 5);
+            input.dispatchEvent(new Event('change'));
+        });
+
+        document.getElementById('border-prop-width-increase').addEventListener('click', () => {
+            const input = document.getElementById('border-prop-width');
+            input.value = Math.min(parseInt(input.max), parseInt(input.value) + 5);
+            input.dispatchEvent(new Event('change'));
+        });
+
+        document.getElementById('border-prop-color').addEventListener('input', (e) => {
+            if (this.selectedLayer && this.selectedLayer.type === 'border') {
+                this.selectedLayer.borderColor = e.target.value;
+                document.getElementById('border-prop-color-hex').value = e.target.value;
+                this.render();
+            }
+        });
+
+        document.getElementById('border-prop-color-hex').addEventListener('change', (e) => {
+            if (this.selectedLayer && this.selectedLayer.type === 'border' && this.isValidHexColor(e.target.value)) {
+                this.selectedLayer.borderColor = e.target.value;
+                document.getElementById('border-prop-color').value = e.target.value;
+                this.render();
+            }
+        });
+
+        document.getElementById('border-prop-radius').addEventListener('input', (e) => {
+            document.getElementById('border-prop-radius-value').textContent = e.target.value + 'px';
+            if (this.selectedLayer && this.selectedLayer.type === 'border') {
+                this.selectedLayer.cornerRadius = parseInt(e.target.value);
+                this.render();
+                this.saveState();
+            }
+        });
+
+        document.getElementById('border-prop-opacity').addEventListener('input', (e) => {
+            document.getElementById('border-prop-opacity-value').textContent = e.target.value + '%';
+            if (this.selectedLayer && this.selectedLayer.type === 'border') {
+                this.selectedLayer.opacity = parseInt(e.target.value) / 100;
+                this.render();
+                this.saveState();
+            }
         });
     }
 
@@ -986,6 +1118,58 @@ class MemeMakerApp {
                 this.addStickerLayer(item.dataset.emoji, this.currentCategory);
             });
         });
+    }
+
+    loadBorderStyles() {
+        const grid = document.getElementById('border-styles');
+        if (!grid) return;
+
+        grid.innerHTML = BORDER_STYLES.map((style, index) => `
+            <div class="border-style-item ${index === 0 ? 'active' : ''}" data-style-id="${style.id}" data-color="${style.color}" data-style="${style.style}" title="${style.name}">
+                <div class="border-preview" style="border: 3px ${style.style} ${style.color}; background: transparent;"></div>
+                <span class="border-style-name">${style.name.replace('实线', '').replace('虚线', '').replace('点线', '').replace('双线', '')}</span>
+            </div>
+        `).join('');
+
+        grid.querySelectorAll('.border-style-item').forEach(item => {
+            item.addEventListener('click', () => {
+                grid.querySelectorAll('.border-style-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                const styleId = item.dataset.styleId;
+                const style = BORDER_STYLES.find(s => s.id === styleId);
+                if (style) {
+                    this.selectedBorderStyle = style;
+                    document.getElementById('border-color').value = style.color;
+                    document.getElementById('border-color-hex').value = style.color;
+                }
+            });
+        });
+    }
+
+    addBorderLayer() {
+        if (!this.currentImage) {
+            alert('请先上传图片');
+            return;
+        }
+
+        const borderWidth = parseInt(document.getElementById('border-width').value) || 20;
+        const borderColor = document.getElementById('border-color').value;
+        const cornerRadius = parseInt(document.getElementById('border-radius').value) || 0;
+
+        const layer = new BorderLayer({
+            borderWidth: borderWidth,
+            borderColor: borderColor,
+            borderStyle: this.selectedBorderStyle ? this.selectedBorderStyle.style : 'solid',
+            cornerRadius: cornerRadius
+        });
+
+        this.layers.push(layer);
+        this.selectedLayer = layer;
+        this.setTool('select');
+        this.render();
+        this.saveState();
+        this.updateUI();
     }
 
     setTool(tool) {
@@ -1337,6 +1521,33 @@ class MemeMakerApp {
     }
 
     handleSelectMouseDown(x, y) {
+        if (this.selectedLayer) {
+            const handle = this.getResizeHandle(x, y, this.selectedLayer);
+            if (handle) {
+                this.resizeHandle = handle;
+                this.isDragging = true;
+                this.dragStartX = x;
+                this.dragStartY = y;
+                const bounds = this.getLayerBounds(this.selectedLayer);
+                this.originalWidth = bounds.width;
+                this.originalHeight = bounds.height;
+                this.originalX = this.selectedLayer.x;
+                this.originalY = this.selectedLayer.y;
+                this.originalRotation = this.selectedLayer.rotation;
+                this.originalScale = this.selectedLayer.scale;
+                return;
+            }
+
+            if (this.isRotationHandle(x, y, this.selectedLayer)) {
+                this.isRotating = true;
+                this.isDragging = true;
+                this.dragStartX = x;
+                this.dragStartY = y;
+                this.originalRotation = this.selectedLayer.rotation;
+                return;
+            }
+        }
+
         for (let i = this.layers.length - 1; i >= 0; i--) {
             const layer = this.layers[i];
             if (!layer.visible) continue;
@@ -1357,14 +1568,20 @@ class MemeMakerApp {
 
     handleSelectMouseMove(x, y) {
         if (this.isDragging && this.selectedLayer) {
-            const dx = x - this.dragStartX;
-            const dy = y - this.dragStartY;
+            if (this.resizeHandle) {
+                this.resizeLayer(x, y);
+            } else if (this.isRotating) {
+                this.rotateLayer(x, y);
+            } else {
+                const dx = x - this.dragStartX;
+                const dy = y - this.dragStartY;
 
-            this.selectedLayer.x += dx;
-            this.selectedLayer.y += dy;
+                this.selectedLayer.x += dx;
+                this.selectedLayer.y += dy;
 
-            this.dragStartX = x;
-            this.dragStartY = y;
+                this.dragStartX = x;
+                this.dragStartY = y;
+            }
 
             this.render();
         }
@@ -1373,8 +1590,149 @@ class MemeMakerApp {
     handleSelectMouseUp() {
         if (this.isDragging && this.selectedLayer) {
             this.isDragging = false;
+            this.resizeHandle = null;
+            this.isRotating = false;
             this.saveState();
         }
+    }
+
+    getResizeHandle(x, y, layer) {
+        if (layer.type === 'draw' || layer.type === 'eraser' || layer.type === 'mosaic' || layer.type === 'blur' || layer.type === 'border') {
+            return null;
+        }
+
+        const bounds = this.getLayerBounds(layer);
+        const handleSize = 12;
+        const tolerance = 5;
+
+        const handles = [
+            { name: 'nw', x: bounds.x, y: bounds.y },
+            { name: 'n', x: bounds.x + bounds.width / 2, y: bounds.y },
+            { name: 'ne', x: bounds.x + bounds.width, y: bounds.y },
+            { name: 'w', x: bounds.x, y: bounds.y + bounds.height / 2 },
+            { name: 'e', x: bounds.x + bounds.width, y: bounds.y + bounds.height / 2 },
+            { name: 'sw', x: bounds.x, y: bounds.y + bounds.height },
+            { name: 's', x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height },
+            { name: 'se', x: bounds.x + bounds.width, y: bounds.y + bounds.height }
+        ];
+
+        for (const handle of handles) {
+            if (Math.abs(x - handle.x) < handleSize + tolerance &&
+                Math.abs(y - handle.y) < handleSize + tolerance) {
+                return handle.name;
+            }
+        }
+
+        return null;
+    }
+
+    isRotationHandle(x, y, layer) {
+        if (layer.type === 'draw' || layer.type === 'eraser' || layer.type === 'mosaic' || layer.type === 'blur' || layer.type === 'border') {
+            return false;
+        }
+
+        const bounds = this.getLayerBounds(layer);
+        const centerX = bounds.x + bounds.width / 2;
+        const handleY = bounds.y - 30;
+        const handleSize = 20;
+
+        return Math.abs(x - centerX) < handleSize && Math.abs(y - handleY) < handleSize;
+    }
+
+    resizeLayer(x, y) {
+        const layer = this.selectedLayer;
+        const bounds = this.getLayerBounds(layer);
+        
+        const dx = x - this.dragStartX;
+        const dy = y - this.dragStartY;
+
+        if (layer.type === 'sticker') {
+            const aspectRatio = 1;
+            let scaleFactor = 1;
+
+            switch (this.resizeHandle) {
+                case 'se':
+                    scaleFactor = (this.originalWidth + dx) / this.originalWidth;
+                    break;
+                case 'sw':
+                    scaleFactor = (this.originalWidth - dx) / this.originalWidth;
+                    break;
+                case 'ne':
+                    scaleFactor = (this.originalWidth + dx) / this.originalWidth;
+                    break;
+                case 'nw':
+                    scaleFactor = (this.originalWidth - dx) / this.originalWidth;
+                    break;
+                case 'n':
+                    scaleFactor = (this.originalHeight - dy) / this.originalHeight;
+                    break;
+                case 's':
+                    scaleFactor = (this.originalHeight + dy) / this.originalHeight;
+                    break;
+                case 'w':
+                    scaleFactor = (this.originalWidth - dx) / this.originalWidth;
+                    break;
+                case 'e':
+                    scaleFactor = (this.originalWidth + dx) / this.originalWidth;
+                    break;
+            }
+
+            const newScale = Math.max(0.1, this.originalScale * scaleFactor);
+            layer.scale = newScale;
+
+        } else if (layer.type === 'text') {
+            const centerX = this.originalX;
+            const centerY = this.originalY;
+
+            let newFontSize = layer.fontSize;
+            let newX = this.originalX;
+            let newY = this.originalY;
+
+            const originalFontSize = layer.fontSize / this.originalScale;
+
+            switch (this.resizeHandle) {
+                case 'se':
+                    newFontSize = originalFontSize * (1 + dx / this.originalWidth);
+                    break;
+                case 'sw':
+                    newFontSize = originalFontSize * (1 - dx / this.originalWidth);
+                    break;
+                case 'ne':
+                    newFontSize = originalFontSize * (1 + dx / this.originalWidth);
+                    break;
+                case 'nw':
+                    newFontSize = originalFontSize * (1 - dx / this.originalWidth);
+                    break;
+                case 'n':
+                    newFontSize = originalFontSize * (1 - dy / this.originalHeight);
+                    break;
+                case 's':
+                    newFontSize = originalFontSize * (1 + dy / this.originalHeight);
+                    break;
+                case 'w':
+                    newFontSize = originalFontSize * (1 - dx / this.originalWidth);
+                    break;
+                case 'e':
+                    newFontSize = originalFontSize * (1 + dx / this.originalWidth);
+                    break;
+            }
+
+            layer.fontSize = Math.max(8, newFontSize);
+            layer.scale = 1;
+        }
+    }
+
+    rotateLayer(x, y) {
+        const layer = this.selectedLayer;
+        const bounds = this.getLayerBounds(layer);
+        const centerX = bounds.x + bounds.width / 2;
+        const centerY = bounds.y + bounds.height / 2;
+
+        const angle1 = Math.atan2(this.dragStartY - centerY, this.dragStartX - centerX);
+        const angle2 = Math.atan2(y - centerY, x - centerX);
+        const deltaAngle = (angle2 - angle1) * (180 / Math.PI);
+
+        layer.rotation = this.originalRotation + deltaAngle;
     }
 
     handleDrawMouseDown(x, y) {
@@ -1636,6 +1994,8 @@ class MemeMakerApp {
                 return this.getTextBounds(layer);
             case 'sticker':
                 return layer.getBounds();
+            case 'border':
+                return { x: 0, y: 0, width: this.canvas.width, height: this.canvas.height };
             case 'draw':
             case 'eraser':
             case 'mosaic':
@@ -1910,6 +2270,60 @@ class MemeMakerApp {
             case 'blur':
                 this.drawBlurLayer(layer);
                 break;
+            case 'border':
+                this.drawBorderLayer(layer);
+                break;
+        }
+
+        this.ctx.restore();
+    }
+
+    drawBorderLayer(layer) {
+        const width = this.canvas.width;
+        const height = this.canvas.height;
+        const borderWidth = layer.borderWidth;
+        const color = layer.borderColor;
+        const style = layer.borderStyle;
+        const radius = layer.cornerRadius;
+
+        this.ctx.save();
+        this.ctx.strokeStyle = color;
+        this.ctx.lineWidth = borderWidth;
+
+        switch (style) {
+            case 'dashed':
+                this.ctx.setLineDash([10, 5]);
+                break;
+            case 'dotted':
+                this.ctx.setLineDash([2, 2]);
+                break;
+            case 'double':
+                this.ctx.lineWidth = borderWidth * 0.6;
+                this.ctx.strokeRect(borderWidth * 0.2, borderWidth * 0.2, width - borderWidth * 0.4, height - borderWidth * 0.4);
+                this.ctx.strokeRect(borderWidth * 0.8, borderWidth * 0.8, width - borderWidth * 1.6, height - borderWidth * 1.6);
+                this.ctx.restore();
+                return;
+            default:
+                this.ctx.setLineDash([]);
+                break;
+        }
+
+        if (radius > 0) {
+            this.ctx.beginPath();
+            const r = Math.min(radius, Math.min(width, height) / 2);
+            this.ctx.moveTo(r + borderWidth/2, borderWidth/2);
+            this.ctx.lineTo(width - r - borderWidth/2, borderWidth/2);
+            this.ctx.quadraticCurveTo(width - borderWidth/2, borderWidth/2, width - borderWidth/2, r + borderWidth/2);
+            this.ctx.lineTo(width - borderWidth/2, height - r - borderWidth/2);
+            this.ctx.quadraticCurveTo(width - borderWidth/2, height - borderWidth/2, width - r - borderWidth/2, height - borderWidth/2);
+            this.ctx.lineTo(r + borderWidth/2, height - borderWidth/2);
+            this.ctx.quadraticCurveTo(borderWidth/2, height - borderWidth/2, borderWidth/2, height - r - borderWidth/2);
+            this.ctx.lineTo(borderWidth/2, r + borderWidth/2);
+            this.ctx.quadraticCurveTo(borderWidth/2, borderWidth/2, r + borderWidth/2, borderWidth/2);
+            this.ctx.closePath();
+            this.ctx.stroke();
+        } else {
+            this.ctx.strokeRect(borderWidth/2, borderWidth/2, width - borderWidth, height - borderWidth);
         }
 
         this.ctx.restore();
@@ -2136,7 +2550,7 @@ class MemeMakerApp {
     }
 
     drawSelectionHandles(layer) {
-        if (layer.type === 'draw' || layer.type === 'eraser' || layer.type === 'mosaic' || layer.type === 'blur') {
+        if (layer.type === 'draw' || layer.type === 'eraser' || layer.type === 'mosaic' || layer.type === 'blur' || layer.type === 'border') {
             return;
         }
 
@@ -2157,8 +2571,12 @@ class MemeMakerApp {
         const handleSize = 8;
         const handles = [
             { x: bounds.x, y: bounds.y },
+            { x: bounds.x + bounds.width / 2, y: bounds.y },
             { x: bounds.x + bounds.width, y: bounds.y },
+            { x: bounds.x, y: bounds.y + bounds.height / 2 },
+            { x: bounds.x + bounds.width, y: bounds.y + bounds.height / 2 },
             { x: bounds.x, y: bounds.y + bounds.height },
+            { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height },
             { x: bounds.x + bounds.width, y: bounds.y + bounds.height }
         ];
 
@@ -2166,6 +2584,33 @@ class MemeMakerApp {
             this.ctx.fillRect(h.x - handleSize/2, h.y - handleSize/2, handleSize, handleSize);
             this.ctx.strokeRect(h.x - handleSize/2, h.y - handleSize/2, handleSize, handleSize);
         });
+
+        const centerX = bounds.x + bounds.width / 2;
+        const topCenterY = bounds.y;
+        const rotateHandleY = topCenterY - 30;
+        const rotateHandleSize = 16;
+
+        this.ctx.strokeStyle = '#6366f1';
+        this.ctx.lineWidth = 2;
+        this.ctx.beginPath();
+        this.ctx.moveTo(centerX, topCenterY);
+        this.ctx.lineTo(centerX, rotateHandleY + rotateHandleSize/2);
+        this.ctx.stroke();
+
+        this.ctx.fillStyle = '#6366f1';
+        this.ctx.beginPath();
+        this.ctx.arc(centerX, rotateHandleY, rotateHandleSize/2, 0, Math.PI * 2);
+        this.ctx.fill();
+
+        this.ctx.strokeStyle = 'white';
+        this.ctx.lineWidth = 2;
+        this.ctx.stroke();
+
+        this.ctx.fillStyle = 'white';
+        this.ctx.font = '10px Arial';
+        this.ctx.textAlign = 'center';
+        this.ctx.textBaseline = 'middle';
+        this.ctx.fillText('↻', centerX, rotateHandleY);
 
         this.ctx.restore();
     }
@@ -2285,6 +2730,9 @@ class MemeMakerApp {
                 case 'blur':
                     layer = new BlurLayer(data);
                     layer.areas = data.areas || [];
+                    break;
+                case 'border':
+                    layer = new BorderLayer(data);
                     break;
                 default:
                     layer = new Layer(data);
@@ -2603,6 +3051,7 @@ class MemeMakerApp {
         document.getElementById('text-properties').style.display = 'none';
         document.getElementById('sticker-properties').style.display = 'none';
         document.getElementById('draw-properties').style.display = 'none';
+        document.getElementById('border-properties').style.display = 'none';
 
         if (!this.selectedLayer || this.currentTool !== 'select') {
             return;
@@ -2624,7 +3073,24 @@ class MemeMakerApp {
                 document.getElementById('draw-properties').style.display = 'block';
                 this.updateDrawPropertiesPanel();
                 break;
+            case 'border':
+                document.getElementById('border-properties').style.display = 'block';
+                this.updateBorderPropertiesPanel();
+                break;
         }
+    }
+
+    updateBorderPropertiesPanel() {
+        if (!this.selectedLayer || this.selectedLayer.type !== 'border') return;
+
+        const layer = this.selectedLayer;
+        document.getElementById('border-prop-width').value = layer.borderWidth;
+        document.getElementById('border-prop-color').value = layer.borderColor;
+        document.getElementById('border-prop-color-hex').value = layer.borderColor;
+        document.getElementById('border-prop-radius').value = layer.cornerRadius;
+        document.getElementById('border-prop-radius-value').textContent = layer.cornerRadius + 'px';
+        document.getElementById('border-prop-opacity').value = Math.round(layer.opacity * 100);
+        document.getElementById('border-prop-opacity-value').textContent = Math.round(layer.opacity * 100) + '%';
     }
 
     updateTextPropertiesPanel() {
@@ -2753,6 +3219,8 @@ class MemeMakerApp {
                 return '马赛克';
             case 'blur':
                 return '模糊';
+            case 'border':
+                return '边框';
             default:
                 return '图层';
         }
@@ -2772,6 +3240,8 @@ class MemeMakerApp {
                 return '🔲';
             case 'blur':
                 return '💨';
+            case 'border':
+                return '📐';
             default:
                 return '📄';
         }
