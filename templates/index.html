@@ -37,12 +37,202 @@
                 </div>
 
                 <div class="sidebar-section">
+                    <h3>🔧 工具栏</h3>
+                    <div class="tools-grid" id="tools-grid">
+                        <button class="tool-btn active" data-tool="select" title="选择工具">
+                            <span class="tool-icon">🖱️</span>
+                            <span class="tool-label">选择</span>
+                        </button>
+                        <button class="tool-btn" data-tool="draw" title="涂鸦工具">
+                            <span class="tool-icon">✏️</span>
+                            <span class="tool-label">涂鸦</span>
+                        </button>
+                        <button class="tool-btn" data-tool="eraser" title="橡皮擦">
+                            <span class="tool-icon">🧹</span>
+                            <span class="tool-label">橡皮擦</span>
+                        </button>
+                        <button class="tool-btn" data-tool="mosaic" title="马赛克">
+                            <span class="tool-icon">🔲</span>
+                            <span class="tool-label">马赛克</span>
+                        </button>
+                        <button class="tool-btn" data-tool="blur" title="模糊">
+                            <span class="tool-icon">💨</span>
+                            <span class="tool-label">模糊</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="draw-settings" style="display: none;">
+                    <h3>✏️ 画笔设置</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>画笔颜色</label>
+                            <div class="color-control">
+                                <input type="color" id="brush-color" value="#ff0000">
+                                <input type="text" id="brush-color-hex" value="#ff0000" class="color-hex">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>画笔大小</label>
+                            <div class="size-control">
+                                <button id="brush-size-decrease" class="btn-icon">-</button>
+                                <input type="number" id="brush-size" value="5" min="1" max="100">
+                                <button id="brush-size-increase" class="btn-icon">+</button>
+                            </div>
+                            <input type="range" id="brush-size-slider" min="1" max="100" value="5">
+                        </div>
+                        <div class="control-group">
+                            <label>画笔透明度</label>
+                            <input type="range" id="brush-opacity" min="0.1" max="1" step="0.1" value="1">
+                            <span id="brush-opacity-value">100%</span>
+                        </div>
+                        <div class="control-group">
+                            <label>画笔硬度</label>
+                            <input type="range" id="brush-hardness" min="0" max="100" value="100">
+                            <span id="brush-hardness-value">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="eraser-settings" style="display: none;">
+                    <h3>🧹 橡皮擦设置</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>橡皮擦大小</label>
+                            <div class="size-control">
+                                <button id="eraser-size-decrease" class="btn-icon">-</button>
+                                <input type="number" id="eraser-size" value="20" min="1" max="100">
+                                <button id="eraser-size-increase" class="btn-icon">+</button>
+                            </div>
+                            <input type="range" id="eraser-size-slider" min="1" max="100" value="20">
+                        </div>
+                        <div class="control-group">
+                            <label>橡皮擦硬度</label>
+                            <input type="range" id="eraser-hardness" min="0" max="100" value="100">
+                            <span id="eraser-hardness-value">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="mosaic-settings" style="display: none;">
+                    <h3>🔲 马赛克设置</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>马赛克块大小</label>
+                            <input type="range" id="mosaic-size" min="5" max="50" value="15">
+                            <span id="mosaic-size-value">15px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>画笔大小</label>
+                            <div class="size-control">
+                                <button id="mosaic-brush-decrease" class="btn-icon">-</button>
+                                <input type="number" id="mosaic-brush-size" value="30" min="5" max="100">
+                                <button id="mosaic-brush-increase" class="btn-icon">+</button>
+                            </div>
+                            <input type="range" id="mosaic-brush-slider" min="5" max="100" value="30">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="blur-settings" style="display: none;">
+                    <h3>💨 模糊设置</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>模糊强度</label>
+                            <input type="range" id="blur-strength" min="1" max="20" value="5">
+                            <span id="blur-strength-value">5</span>
+                        </div>
+                        <div class="control-group">
+                            <label>画笔大小</label>
+                            <div class="size-control">
+                                <button id="blur-brush-decrease" class="btn-icon">-</button>
+                                <input type="number" id="blur-brush-size" value="30" min="5" max="100">
+                                <button id="blur-brush-increase" class="btn-icon">+</button>
+                            </div>
+                            <input type="range" id="blur-brush-slider" min="5" max="100" value="30">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
                     <h3>📝 添加文字</h3>
                     <div class="text-controls">
                         <input type="text" id="new-text-input" placeholder="输入文字内容..." class="text-input">
                         <button id="add-text-btn" class="btn-primary">
                             ➕ 添加
                         </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>🎭 贴纸素材</h3>
+                    <div class="sticker-categories">
+                        <button class="category-btn active" data-category="emoji">😀 表情</button>
+                        <button class="category-btn" data-category="decoration">🎀 装饰</button>
+                    </div>
+                    <div class="stickers-grid" id="stickers-grid"></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>📐 边框样式</h3>
+                    <div class="control-group">
+                        <label>选择边框样式</label>
+                        <div class="border-styles" id="border-styles"></div>
+                    </div>
+                    <div class="control-group">
+                        <label>边框宽度</label>
+                        <div class="size-control">
+                            <button id="border-width-decrease" class="btn-icon">-</button>
+                            <input type="number" id="border-width" value="20" min="5" max="100">
+                            <button id="border-width-increase" class="btn-icon">+</button>
+                        </div>
+                        <input type="range" id="border-width-slider" min="5" max="100" value="20">
+                    </div>
+                    <div class="control-group">
+                        <label>边框颜色</label>
+                        <div class="color-control">
+                            <input type="color" id="border-color" value="#ff0000">
+                            <input type="text" id="border-color-hex" value="#ff0000" class="color-hex">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>圆角半径</label>
+                        <input type="range" id="border-radius" min="0" max="50" value="0">
+                        <span id="border-radius-value">0px</span>
+                    </div>
+                    <button id="add-border-btn" class="btn-primary">
+                        ➕ 添加边框
+                    </button>
+                </div>
+
+                <div class="sidebar-section" id="border-properties" style="display: none;">
+                    <h3>🎯 边框属性</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>边框宽度</label>
+                            <div class="size-control">
+                                <button id="border-prop-width-decrease" class="btn-icon">-</button>
+                                <input type="number" id="border-prop-width" value="20" min="5" max="100">
+                                <button id="border-prop-width-increase" class="btn-icon">+</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>边框颜色</label>
+                            <div class="color-control">
+                                <input type="color" id="border-prop-color" value="#ff0000">
+                                <input type="text" id="border-prop-color-hex" value="#ff0000" class="color-hex">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>圆角半径</label>
+                            <input type="range" id="border-prop-radius" min="0" max="50" value="0">
+                            <span id="border-prop-radius-value">0px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>透明度</label>
+                            <input type="range" id="border-prop-opacity" min="0" max="100" value="100">
+                            <span id="border-prop-opacity-value">100%</span>
+                        </div>
                     </div>
                 </div>
 
@@ -96,10 +286,11 @@
                     </div>
                 </div>
                 <div class="canvas-toolbar">
-                    <button id="undo-btn" class="btn-secondary" disabled>↩️ 撤销</button>
-                    <button id="redo-btn" class="btn-secondary" disabled>↪️ 重做</button>
+                    <button id="undo-btn" class="btn-secondary" disabled>↩️ 撤销 (Ctrl+Z)</button>
+                    <button id="redo-btn" class="btn-secondary" disabled>↪️ 重做 (Ctrl+Y)</button>
                     <div class="separator"></div>
-                    <button id="delete-selected" class="btn-danger" disabled>🗑️ 删除选中</button>
+                    <button id="copy-selected" class="btn-secondary" disabled>📋 复制 (Ctrl+D)</button>
+                    <button id="delete-selected" class="btn-danger" disabled>🗑️ 删除 (Del)</button>
                 </div>
             </main>
 
@@ -139,6 +330,11 @@
                             <span id="stroke-width-value">2px</span>
                         </div>
                         <div class="control-group">
+                            <label>透明度</label>
+                            <input type="range" id="text-opacity" min="0" max="100" value="100">
+                            <span id="text-opacity-value">100%</span>
+                        </div>
+                        <div class="control-group">
                             <label>样式</label>
                             <div class="style-controls">
                                 <button id="toggle-bold" class="btn-toggle" title="加粗">𝐁</button>
@@ -157,6 +353,45 @@
                             <label>行间距</label>
                             <input type="range" id="line-height" min="0.8" max="2" step="0.1" value="1.2">
                             <span id="line-height-value">1.2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="sticker-properties" style="display: none;">
+                    <h3>🎯 贴纸属性</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>透明度</label>
+                            <input type="range" id="sticker-opacity" min="0" max="100" value="100">
+                            <span id="sticker-opacity-value">100%</span>
+                        </div>
+                        <div class="control-group">
+                            <label>旋转角度</label>
+                            <div class="size-control">
+                                <button id="sticker-rotate-decrease" class="btn-icon">↺</button>
+                                <input type="number" id="sticker-rotation" value="0" min="-180" max="180">
+                                <button id="sticker-rotate-increase" class="btn-icon">↻</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>缩放比例</label>
+                            <div class="size-control">
+                                <button id="sticker-scale-decrease" class="btn-icon">-</button>
+                                <input type="number" id="sticker-scale" value="100" min="10" max="500">
+                                <button id="sticker-scale-increase" class="btn-icon">+</button>
+                            </div>
+                            <span class="scale-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="draw-properties" style="display: none;">
+                    <h3>🎯 涂鸦属性</h3>
+                    <div class="property-controls">
+                        <div class="control-group">
+                            <label>透明度</label>
+                            <input type="range" id="draw-opacity" min="0" max="100" value="100">
+                            <span id="draw-opacity-value">100%</span>
                         </div>
                     </div>
                 </div>
@@ -185,6 +420,12 @@
 
                 <div class="sidebar-section">
                     <h3>📋 图层</h3>
+                    <div class="layer-actions">
+                        <button id="layer-up" class="btn-secondary" disabled title="上移图层">⬆️</button>
+                        <button id="layer-down" class="btn-secondary" disabled title="下移图层">⬇️</button>
+                        <button id="layer-toggle-visibility" class="btn-secondary" disabled title="显示/隐藏">👁️</button>
+                        <button id="layer-duplicate" class="btn-secondary" disabled title="复制图层">📋</button>
+                    </div>
                     <div class="layers-list" id="layers-list">
                         <p class="layers-empty">暂无图层</p>
                     </div>
@@ -193,7 +434,7 @@
         </div>
 
         <footer class="footer">
-            <p>表情包制作工具 v1.0 | 纯本地运行 · 无需联网 · 安全私密</p>
+            <p>表情包制作工具 v2.0 | 纯本地运行 · 无需联网 · 安全私密</p>
         </footer>
     </div>
 
