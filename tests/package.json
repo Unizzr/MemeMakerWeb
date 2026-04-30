@@ -1,0 +1,15 @@
+{
+  "name": "mememaker-tests",
+  "version": "1.0.0",
+  "description": "表情包制作工具测试依赖",
+  "scripts": {
+    "test:e2e": "playwright test tests/test_e2e_playwright.spec.js --headed",
+    "test:e2e:headless": "playwright test tests/test_e2e_playwright.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
