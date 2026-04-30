@@ -1,0 +1,15 @@
+{
+  "name": "mememaker-backend-tests",
+  "version": "1.0.0",
+  "description": "表情包制作工具后端测试依赖",
+  "scripts": {
+    "test": "pytest tests/test_backend_api.py -v",
+    "test:coverage": "pytest tests/test_backend_api.py -v --cov=main --cov-report=html"
+  },
+  "devDependencies": {},
+  "pythonRequirements": [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.25.0"
+  ]
+}
