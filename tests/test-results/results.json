@@ -1,0 +1,1606 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\86178\\Desktop\\MemeMakerWeb\\tests\\playwright.config.js",
+    "rootDir": "C:/Users/86178/Desktop/MemeMakerWeb/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/86178/Desktop/MemeMakerWeb/tests/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/86178/Desktop/MemeMakerWeb/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*playwright.spec.js"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "C:\\Users\\86178\\Desktop\\MemeMakerWeb\\tests\\test-results\\html-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\86178\\Desktop\\MemeMakerWeb\\tests\\test-results\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "test_e2e_playwright.spec.js",
+      "file": "test_e2e_playwright.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "🧪 基础功能测试",
+          "file": "test_e2e_playwright.spec.js",
+          "line": 281,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1.1 页面加载和初始化",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1544,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n🔍 检查服务状态...\n"
+                        },
+                        {
+                          "text": "✅ 服务运行正常: 表情包制作工具服务运行正常\n"
+                        },
+                        {
+                          "text": "\n📋 测试: 页面加载和初始化\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 页面加载和初始化\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:52:59.287Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-d5d22a7f8fdaa746aff1",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 283,
+              "column": 5
+            },
+            {
+              "title": "1.2 主题切换",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2640,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 主题切换\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  初始主题: 亮色\n"
+                        },
+                        {
+                          "text": "  切换后: 暗色\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 主题切换\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:01.829Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-0932a565dea46deac8b9",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 305,
+              "column": 5
+            },
+            {
+              "title": "1.3 图片上传",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2080,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 图片上传\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 图片上传\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:04.495Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-5d4dd88a0b51be539b8a",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 334,
+              "column": 5
+            },
+            {
+              "title": "1.4 文字添加（核心修复）",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3872,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 文字添加\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  添加文字: E2E测试文字_1777513988703\n"
+                        },
+                        {
+                          "text": "  图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "  ✅ 图层已创建: text - E2E测试文字_1777513988703\n"
+                        },
+                        {
+                          "text": "    🖱️ 点击图层 0...\n"
+                        },
+                        {
+                          "text": "    ✅ 通过图层列表选中\n"
+                        },
+                        {
+                          "text": "\n  🔍 [点击后] 调试信息:\n"
+                        },
+                        {
+                          "text": "    有图片: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "    图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "      [0] text\n"
+                        },
+                        {
+                          "text": "    选中图层: text\n"
+                        },
+                        {
+                          "text": "    当前工具: select\n"
+                        },
+                        {
+                          "text": "  ✅ 图层已选中: text\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 文字添加\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:06.600Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-1ba11e8219822d6b86b0",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 353,
+              "column": 5
+            },
+            {
+              "title": "1.5 文字样式调整",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5227,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 文字样式调整\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "    🖱️ 点击图层 0...\n"
+                        },
+                        {
+                          "text": "    ✅ 通过图层列表选中\n"
+                        },
+                        {
+                          "text": "\n  🔍 [调整样式前] 调试信息:\n"
+                        },
+                        {
+                          "text": "    有图片: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "    图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "      [0] text\n"
+                        },
+                        {
+                          "text": "    选中图层: text\n"
+                        },
+                        {
+                          "text": "    当前工具: select\n"
+                        },
+                        {
+                          "text": "  调整字体大小...\n"
+                        },
+                        {
+                          "text": "  ✅ 字体大小: \u001b[33m48\u001b[39m\n"
+                        },
+                        {
+                          "text": "  切换粗体...\n"
+                        },
+                        {
+                          "text": "  ✅ 粗体: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "  切换斜体...\n"
+                        },
+                        {
+                          "text": "  ✅ 斜体: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "  更改颜色...\n"
+                        },
+                        {
+                          "text": "  ✅ 颜色: #ff0000\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 文字样式调整\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:10.492Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-f4e7bd6ae8d6a376ace9",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 407,
+              "column": 5
+            },
+            {
+              "title": "1.6 图片旋转",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3641,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 图片旋转\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  初始旋转: \u001b[33m0\u001b[39m\n"
+                        },
+                        {
+                          "text": "  向右旋转后: \u001b[33m90\u001b[39m\n"
+                        },
+                        {
+                          "text": "  向左旋转后: \u001b[33m0\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 图片旋转\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:15.742Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-939fe601ab20e317bc53",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 490,
+              "column": 5
+            },
+            {
+              "title": "1.7 图片翻转",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2972,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 图片翻转\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  水平翻转: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "  垂直翻转: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 图片翻转\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:19.406Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-ae439e637b9c750c77d0",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 525,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "🎨 趣味功能测试",
+          "file": "test_e2e_playwright.spec.js",
+          "line": 559,
+          "column": 6,
+          "specs": [
+            {
+              "title": "2.1 贴纸添加",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2877,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 贴纸添加\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  选择贴纸: 😀\n"
+                        },
+                        {
+                          "text": "  ✅ 贴纸已创建: sticker - 😀\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 贴纸添加\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:22.400Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-18f44be643268d50cb0f",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 561,
+              "column": 5
+            },
+            {
+              "title": "2.2 边框添加",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2637,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 边框添加\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  ✅ 边框已创建: border\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 边框添加\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:25.295Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-f384721a0d8405fb4478",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 590,
+              "column": 5
+            },
+            {
+              "title": "2.3 涂鸦功能",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4299,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 涂鸦功能\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  ✅ 涂鸦工具已选择\n"
+                        },
+                        {
+                          "text": "  绘制中...\n"
+                        },
+                        {
+                          "text": "  图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "  ✅ 涂鸦已创建: draw\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 涂鸦功能\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:27.955Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-ffbfa181a0168b83a82c",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 610,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "📚 图层逻辑测试",
+          "file": "test_e2e_playwright.spec.js",
+          "line": 668,
+          "column": 6,
+          "specs": [
+            {
+              "title": "3.1 多图层独立渲染",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3621,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 多图层独立渲染\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  ✅ 3个独立图层:\n"
+                        },
+                        {
+                          "text": "    [0] text\n"
+                        },
+                        {
+                          "text": "    [1] sticker\n"
+                        },
+                        {
+                          "text": "    [2] border\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 多图层独立渲染\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:32.276Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-39a9aa549142eb36e47b",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 670,
+              "column": 5
+            },
+            {
+              "title": "3.2 图层复制",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3991,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 图层复制\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  初始图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "    🖱️ 点击图层 0...\n"
+                        },
+                        {
+                          "text": "    ✅ 通过图层列表选中\n"
+                        },
+                        {
+                          "text": "  复制后图层数量: \u001b[33m2\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 图层复制\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:35.917Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-3979c459f3a8edc43507",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 703,
+              "column": 5
+            },
+            {
+              "title": "3.3 图层删除",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3903,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 图层删除\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  初始图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "    🖱️ 点击图层 0...\n"
+                        },
+                        {
+                          "text": "    ✅ 通过图层列表选中\n"
+                        },
+                        {
+                          "text": "  删除后图层数量: \u001b[33m0\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 图层删除\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:39.923Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-20c383494bb162a2ab29",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 738,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "↩️ 撤销重做测试",
+          "file": "test_e2e_playwright.spec.js",
+          "line": 775,
+          "column": 6,
+          "specs": [
+            {
+              "title": "4.1 撤销功能",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2988,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 撤销功能\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  操作后图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "  撤销后图层数量: \u001b[33m0\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 撤销功能\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:43.845Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-a5a9d88b39f3b393415d",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 777,
+              "column": 5
+            },
+            {
+              "title": "4.2 重做功能",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3743,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 重做功能\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  撤销后图层数量: \u001b[33m0\u001b[39m\n"
+                        },
+                        {
+                          "text": "  重做后图层数量: \u001b[33m1\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 重做功能\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:46.848Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-6145d77d642aa61008f4",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 805,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "💾 导出功能测试",
+          "file": "test_e2e_playwright.spec.js",
+          "line": 841,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5.1 PNG导出预览",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4247,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: PNG导出预览\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  ✅ 导出模态框已显示\n"
+                        },
+                        {
+                          "text": "  ✅ 预览已生成\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: PNG导出预览\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:50.608Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-b5ab5bf915daa6e591d3",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 843,
+              "column": 5
+            },
+            {
+              "title": "5.2 JPG导出质量控制",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4010,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: JPG导出质量控制\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  ✅ 质量控制已显示\n"
+                        },
+                        {
+                          "text": "  ✅ 质量设置: 50%\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: JPG导出质量控制\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:54.871Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-d4e5d8e8262decae9a3f",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 879,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "⚠️ 异常场景测试",
+          "file": "test_e2e_playwright.spec.js",
+          "line": 920,
+          "column": 6,
+          "specs": [
+            {
+              "title": "6.1 无图片时按钮状态",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1252,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 无图片时按钮状态\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  ✅ 所有编辑按钮已禁用\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 无图片时按钮状态\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:53:58.898Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-c52e9519df7ae63b55ff",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 922,
+              "column": 5
+            },
+            {
+              "title": "6.2 无选中图层时按钮状态",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2273,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 无选中图层时按钮状态\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  📤 上传测试图片...\n"
+                        },
+                        {
+                          "text": "    ✅ 确认占位符可见\n"
+                        },
+                        {
+                          "text": "    ✅ 已设置文件输入\n"
+                        },
+                        {
+                          "text": "    ✅ 图片已加载到应用\n"
+                        },
+                        {
+                          "text": "  ✅ 图层操作按钮已禁用\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 无选中图层时按钮状态\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:54:00.163Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-2b3a49fe159ebb8d5a40",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 939,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "🔗 前后端联调测试",
+          "file": "test_e2e_playwright.spec.js",
+          "line": 961,
+          "column": 6,
+          "specs": [
+            {
+              "title": "7.1 健康检查API",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 328,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 健康检查API\n"
+                        },
+                        {
+                          "text": "  ✅ API响应: 表情包制作工具服务运行正常\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 健康检查API\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:54:02.451Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-16c0d7c8008ed36d79d9",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 963,
+              "column": 5
+            },
+            {
+              "title": "7.2 静态资源加载",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 静态资源加载\n"
+                        },
+                        {
+                          "text": "  ✅ CSS加载成功\n"
+                        },
+                        {
+                          "text": "  ✅ JS加载成功\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 静态资源加载\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:54:02.791Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-98644c17e0a0c21144d8",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 978,
+              "column": 5
+            },
+            {
+              "title": "7.3 纯本地离线验证",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1842,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📋 测试: 纯本地离线验证\n"
+                        },
+                        {
+                          "text": "  ⏳ 等待页面加载...\n"
+                        },
+                        {
+                          "text": "  ✅ 页面加载完成\n"
+                        },
+                        {
+                          "text": "  ✅ 无外部网络请求\n"
+                        },
+                        {
+                          "text": "✅ 测试通过: 纯本地离线验证\n"
+                        },
+                        {
+                          "text": "\n============================================================\n"
+                        },
+                        {
+                          "text": "🎉 所有 E2E 测试执行完成！\n"
+                        },
+                        {
+                          "text": "============================================================\n"
+                        },
+                        {
+                          "text": "\n📊 测试统计:\n"
+                        },
+                        {
+                          "text": "  - 共 7 个测试套件\n"
+                        },
+                        {
+                          "text": "  - 共 20+ 测试用例\n"
+                        },
+                        {
+                          "text": "\n📁 输出位置:\n"
+                        },
+                        {
+                          "text": "  - 失败截图: tests/test-results/\n"
+                        },
+                        {
+                          "text": "\n💡 提示:\n"
+                        },
+                        {
+                          "text": "  - 使用 --headed 参数可以看到浏览器操作\n"
+                        },
+                        {
+                          "text": "  - 使用 --reporter=html 可以生成详细报告\n"
+                        },
+                        {
+                          "text": "\n"
+                        },
+                        {
+                          "text": "============================================================\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-04-30T01:54:02.817Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60a9440ca4e7c0ca6f4e-a01625a7d4313df91f76",
+              "file": "test_e2e_playwright.spec.js",
+              "line": 996,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-04-30T01:52:58.326Z",
+    "duration": 67154.738,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
